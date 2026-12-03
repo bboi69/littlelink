@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>HEHEHE69's Sauce</title>
+  <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+</head>
+<body>
+  <script>
+    // Serves the main page at /onestop. The script in index.html reveals the OneStop button for this path.
+    fetch('/index.html')
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        document.open();
+        document.write(html.replace('<head>', '<head><base href="/">'));
+        document.close();
+      });
+  </script>
+</body>
+</html>

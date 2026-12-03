@@ -28,6 +28,11 @@
 	filter:var(--icon-filter,none);
 }
 
+/* Lets the hidden attribute win over the button's display rule */
+.button[hidden] {
+	display:none;
+}
+
 /* Brand-Specific Styles
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 /* Refract Bot */
@@ -38,11 +43,11 @@
 }
 
 
-/* AYCD */
+/* AYCD (aycd.io brand colors) */
 .button-aycd {
-    --button-text: #ffffff;
-    --button-background: #161822;
-    --button-border: 1px solid #FFFFFF;
+    --button-text: #f7f8f8;
+    --button-background: #111214;
+    --button-border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Default */
@@ -52,17 +57,51 @@
 	--button-border:1px solid #ffffff;
 }
 
-/* Hype ISP Proxies */
+/* Hype Proxies (hypeproxies.com brand colors) */
 .button-hype-isp-proxies {
-    --button-text: ##354e41;
-    --button-background: #dbd7cd;
+    --button-text: #DAD7CD;
+    --button-background: #344E41;
+    --button-border: 1px solid #05694C;
 }
 
-/* OneStop Resi Proxies (Referral JWVELVNB) */
+/* OneStop Proxies (onestopproxies.com brand colors) */
 .button-onestop-resi-proxies--referral-jwvelvnb- {
     --button-text: #ffffff;
-    --button-background: #1d2b3a;
-    --button-border: 1px solid #FFFFFF;
+    --button-background: #111827;
+    --button-border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* WealthProxies (Referral BD9NZUSR) */
+.button-wealthproxies {
+    --button-text: #ffffff;
+    --button-background: #0b1b33;
+    --button-border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Points4Days (matches the points4days.com header: Roboto bold 20px, logo box 2x the text size) */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/roboto-700.woff2') format('woff2');
+}
+
+.button-points4days {
+    --button-text: #0d1d20;
+    --button-background: #68e2fb;
+    --button-border: 1px solid rgba(13, 29, 32, 0.12);
+    font-family: 'Roboto', system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* logo.png has transparent padding built in, so the 2:1 box-to-text ratio is the same as the site header;
+   negative vertical margin stops the larger box from making the button taller */
+.button-points4days .icon {
+    width: 2em;
+    height: 2em;
+    margin: -0.5em 0;
 }
 
 /* Buying Group */
