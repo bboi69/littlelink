@@ -28,11 +28,6 @@
 	filter:var(--icon-filter,none);
 }
 
-/* Lets the hidden attribute win over the button's display rule */
-.button[hidden] {
-	display:none;
-}
-
 /* Brand-Specific Styles
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 /* Refract Bot */
@@ -64,13 +59,6 @@
     --button-border: 1px solid #05694C;
 }
 
-/* OneStop Proxies (onestopproxies.com brand colors) */
-.button-onestop-resi-proxies--referral-jwvelvnb- {
-    --button-text: #ffffff;
-    --button-background: #111827;
-    --button-border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 /* WealthProxies (Referral BD9NZUSR) */
 .button-wealthproxies {
     --button-text: #ffffff;
@@ -88,11 +76,10 @@
 }
 
 .button-points4days {
-    --button-text: #0d1d20;
-    --button-background: #68e2fb;
-    --button-border: 1px solid rgba(13, 29, 32, 0.12);
+    --button-text: #071e20;
+    --button-background: #00e5ff;
+    --button-border: 1px solid rgba(7, 30, 32, 0.12);
     font-family: 'Roboto', system-ui, sans-serif;
-    font-size: 1.25rem;
     font-weight: 700;
 }
 
@@ -101,7 +88,7 @@
 .button-points4days .icon {
     width: 2em;
     height: 2em;
-    margin: -0.5em 0;
+    margin: -0.5em 0.25rem -0.5em 0;
 }
 
 /* Buying Group */

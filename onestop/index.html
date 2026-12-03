@@ -8,12 +8,35 @@
 </head>
 <body>
   <script>
-    // Serves the main page at /onestop. The script in index.html reveals the OneStop button for this path.
+    // /onestop = the main page plus the OneStop button. Nothing about OneStop lives in index.html or the shared CSS.
     fetch('/index.html')
       .then(function (r) { return r.text(); })
       .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+
+        var base = doc.createElement('base');
+        base.href = '/';
+        doc.head.insertBefore(base, doc.head.firstChild);
+
+        var style = doc.createElement('style');
+        style.textContent =
+          '.button-onestop{--button-text:#ffffff;--button-background:#111827;--button-border:1px solid rgba(255,255,255,0.08);}';
+        doc.head.appendChild(style);
+
+        var a = doc.createElement('a');
+        a.className = 'button button-onestop';
+        a.href = 'https://www.onestopproxies.com/register?ref=JWVELVNB';
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.setAttribute('role', 'button');
+        a.innerHTML = '<img class="icon" aria-hidden="true" src="onestop/onestop.png" alt="OneStop Proxies icon">OneStop Proxies';
+
+        // sits between Hype Proxies and Wealth Proxies
+        var stack = doc.querySelector('.button-stack');
+        stack.insertBefore(a, doc.querySelector('.button-wealthproxies'));
+
         document.open();
-        document.write(html.replace('<head>', '<head><base href="/">'));
+        document.write('<!DOCTYPE html>' + doc.documentElement.outerHTML);
         document.close();
       });
   </script>
